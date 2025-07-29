@@ -9,14 +9,28 @@ def load_generation_config(path="config.yaml"):
         raw = yaml.safe_load(f)
     return substitute_env_vars(raw.get("generation", {}))
 
-def get_llm():
+# generation/router.py
+
+def get_llm(provider=None, model=None, params=None, context=None, api_key=None):  # Add api_key here
+    # Load config as fallback
     cfg = load_generation_config()
-    provider = cfg["provider"]
+    # Override with provided arguments if given
+    provider = provider or cfg.get("provider")
+    model = model or cfg.get("model")
+    params = params or cfg.get("params", {})
+    context = context or cfg.get("context", "You are helpful.")
+
+    new_cfg = {
+        "model": model,
+        "params": params,
+        "context": context
+    }
+
     if provider == "openai":
-        return OpenAIClient(), cfg
+        return OpenAIClient(api_key=api_key), new_cfg
     elif provider == "anthropic":
-        return AnthropicClient(), cfg
+        return AnthropicClient(), new_cfg
     elif provider == "ollama":
-        return OllamaClient(), cfg
+        return OllamaClient(), new_cfg
     else:
         raise ValueError(f"Unsupported provider: {provider}")
