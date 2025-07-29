@@ -1,0 +1,14 @@
+generation:
+  provider: ollama
+  model: llama2:7b
+  context: You are a friendly bot.
+  params: {}
+  # provider: openai
+  # model: gpt-4o-mini
+  # context: |
+  #   You are a helpful assistant that answers concisely and clearly.
+  # params:
+  #   temperature: 0.3
+  #   max_tokens: 800
+  #   top_p: 1.0
+
