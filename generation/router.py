@@ -1,20 +1,21 @@
 import yaml
+import os
 from generation.openai_client import OpenAIClient
 from generation.anthropic_client import AnthropicClient
 from generation.ollama_client import OllamaClient
 from generation.utils import substitute_env_vars
 
 def load_generation_config(path="config.yaml"):
+    if not os.path.exists(path):
+        return {}  # Return empty dict if config file is missing
     with open(path, "r") as f:
         raw = yaml.safe_load(f)
     return substitute_env_vars(raw.get("generation", {}))
 
 # generation/router.py
 
-def get_llm(provider=None, model=None, params=None, context=None, api_key=None):  # Add api_key here
-    # Load config as fallback
+def get_llm(provider=None, model=None, params=None, context=None, api_key=None):
     cfg = load_generation_config()
-    # Override with provided arguments if given
     provider = provider or cfg.get("provider")
     model = model or cfg.get("model")
     params = params or cfg.get("params", {})
@@ -27,10 +28,13 @@ def get_llm(provider=None, model=None, params=None, context=None, api_key=None):
     }
 
     if provider == "openai":
+        from generation.openai_client import OpenAIClient
         return OpenAIClient(api_key=api_key), new_cfg
     elif provider == "anthropic":
+        from generation.anthropic_client import AnthropicClient
         return AnthropicClient(), new_cfg
     elif provider == "ollama":
+        from generation.ollama_client import OllamaClient
         return OllamaClient(), new_cfg
     else:
         raise ValueError(f"Unsupported provider: {provider}")

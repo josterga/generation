@@ -1,0 +1,14 @@
+README.md
+setup.py
+generation/__init__.py
+generation/anthropic_client.py
+generation/base.py
+generation/ollama_client.py
+generation/openai_client.py
+generation/router.py
+generation/utils.py
+generation.egg-info/PKG-INFO
+generation.egg-info/SOURCES.txt
+generation.egg-info/dependency_links.txt
+generation.egg-info/requires.txt
+generation.egg-info/top_level.txt

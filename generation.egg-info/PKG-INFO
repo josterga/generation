@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: generation
+Version: 0.1.0
+Summary: Unified LLM client interface for OpenAI, Anthropic, and Ollama
+Author: Your Name
+Author-email: your.email@example.com
+Requires-Python: >=3.8
+Requires-Dist: openai
+Requires-Dist: anthropic
+Requires-Dist: requests
+Requires-Dist: pyyaml
+Requires-Dist: python-dotenv
+Dynamic: author
+Dynamic: author-email
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
