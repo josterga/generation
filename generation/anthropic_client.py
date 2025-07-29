@@ -1,6 +1,6 @@
 import os
 import anthropic
-from .base import BaseLLMClient
+from generation.base import BaseLLMClient
 
 class AnthropicClient(BaseLLMClient):
     def __init__(self):

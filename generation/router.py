@@ -1,8 +1,8 @@
 import yaml
-from .openai_client import OpenAIClient
-from .anthropic_client import AnthropicClient
-from .ollama_client import OllamaClient
-from .utils import substitute_env_vars
+from generation.openai_client import OpenAIClient
+from generation.anthropic_client import AnthropicClient
+from generation.ollama_client import OllamaClient
+from generation.utils import substitute_env_vars
 
 def load_generation_config(path="config.yaml"):
     with open(path, "r") as f:
