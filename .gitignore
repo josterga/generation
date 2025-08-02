@@ -1,2 +1,4 @@
 .env
 venv
+generation.egg-info
+__pycache__
