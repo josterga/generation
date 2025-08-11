@@ -1,6 +1,6 @@
 import os
 import requests
-from generation.base import BaseLLMClient
+from applied_ai.generation.generation.base import BaseLLMClient
 
 class OllamaClient(BaseLLMClient):
     def __init__(self):
