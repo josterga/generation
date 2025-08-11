@@ -1,6 +1,6 @@
 import os
 import openai
-from applied_ai.generation.generation.base import BaseLLMClient
+from generation.base import BaseLLMClient
 
 class OpenAIClient(BaseLLMClient):
     def __init__(self, api_key=None):

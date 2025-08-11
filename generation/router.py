@@ -1,9 +1,9 @@
 import yaml
 import os
-from applied_ai.generation.generation.openai_client import OpenAIClient
-from applied_ai.generation.generation.anthropic_client import AnthropicClient
-from applied_ai.generation.generation.ollama_client import OllamaClient
-from applied_ai.generation.generation.utils import substitute_env_vars
+from generation.openai_client import OpenAIClient
+from generation.anthropic_client import AnthropicClient
+from generation.ollama_client import OllamaClient
+from generation.utils import substitute_env_vars
 
 def load_generation_config(path="config.yaml"):
     if not os.path.exists(path):
